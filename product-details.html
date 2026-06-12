@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- SEO Meta Tags - Updated Dynamically via JS, but contains fallback for bots -->
+  <title id="seo-title">Premium Fashion Garment | Threads & Co.</title>
+  <meta id="seo-description" name="description" content="View product specifications, pricing, available sizes (S to XXL), and customer reviews for this exclusive garment at Threads & Co. Responsible luxury clothing.">
+  <meta name="keywords" content="luxury garment, sizing, specs, product details, sustainable fashion, clothing store">
+  <link rel="canonical" href="https://threads-co.example.com/product-details.html">
+  
+  <!-- Style Sheets -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- JSON-LD Structured Data Container (Populated dynamically via JS) -->
+  <script id="product-json-ld" type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "Premium Garment",
+    "image": "https://threads-co.example.com/images/hero_home.png",
+    "description": "Premium luxury fashion item.",
+    "offers": {
+      "@type": "Offer",
+      "price": "2600.00",
+      "priceCurrency": "INR",
+      "availability": "https://schema.org/InStock"
+    }
+  }
+  </script>
+</head>
+<body data-page="product-details">
+
+  <!-- ==========================================================================
+       Header & Navigation
+       ========================================================================== -->
+  <header id="main-header">
+    <div class="container">
+      <a href="index.html" class="logo" id="logo-link">THREADS<span>&CO</span></a>
+      
+      <nav id="navbar" aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a href="index.html" id="nav-home">Home</a></li>
+          <li><a href="mens.html" id="nav-mens">Men</a></li>
+          <li><a href="womens.html" id="nav-womens">Women</a></li>
+        </ul>
+      </nav>
+      
+      <div class="nav-actions">
+        <!-- Theme Toggle Button -->
+        <button class="nav-action-btn theme-toggle" id="theme-switcher-btn" aria-label="Toggle Dark/Light Mode">
+          <svg class="moon-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+          <svg class="sun-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m2.828 0l.707-.707m2.828-10.607l.707-.707M12 7a5 5 0 100 10 5 5 0 000-10z"></path></svg>
+        </button>
+        
+        <!-- Cart Action Button -->
+        <a href="cart.html" class="nav-action-btn cart-toggle-btn" id="cart-drawer-toggle" aria-label="View Shopping Cart">
+          <svg style="width: 22px; height: 22px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+          <span class="cart-badge" style="display: none;">0</span>
+        </a>
+        
+        <!-- Mobile Menu Toggle -->
+        <button class="nav-action-btn menu-toggle" id="mobile-menu-btn" aria-label="Open Mobile Menu" onclick="showToast('Menu expands on click!')">
+          <svg style="width: 24px; height: 24px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="product-details-section">
+      <div class="container">
+        
+        <!-- Breadcrumbs -->
+        <div class="pd-breadcrumbs" id="pd-breadcrumbs" aria-label="Breadcrumb">
+          <a href="index.html">Home</a> &nbsp;/&nbsp; <a id="pd-category-link" href="mens.html">Category</a> &nbsp;/&nbsp; <span id="pd-breadcrumb-active" style="color: var(--accent-color);">Product Details</span>
+        </div>
+
+        <div class="product-details-layout">
+          <!-- Left Panel: Images Gallery -->
+          <div class="product-gallery">
+            <div class="gallery-thumbnails" id="gallery-thumbnails">
+              <!-- Rendered Dynamically -->
+            </div>
+            <div class="gallery-main-viewport">
+              <img id="main-gallery-image" class="gallery-main-img" src="images/hero_home.png" alt="Product details full size view">
+            </div>
+          </div>
+
+          <!-- Right Panel: Information & Selection -->
+          <div class="product-info-panel" id="product-info-panel">
+            <h1 class="pd-title" id="pd-title">Classic Wool Overcoat</h1>
+            
+            <div class="pd-meta-row">
+              <span class="pd-price" id="pd-price">₹4500.00</span>
+              
+              <div class="pd-rating-block" aria-label="Rated 4.8 out of 5 starsings">
+                <span style="color: var(--accent-color);" id="pd-stars">★★★★★</span>
+                <span id="pd-reviews-count">(42 Customer Reviews)</span>
+              </div>
+            </div>
+
+            <p class="pd-description" id="pd-desc">A tailored wool-blend overcoat featuring a refined, modern silhouette, sharp notched lapels, and double-breasted button closure. Crafted for seasonal warmth without bulk.</p>
+
+            <!-- Size Selector -->
+            <div class="pd-selector-widget">
+              <div class="selector-title-wrapper">
+                <span class="selector-label">Available Sizes</span>
+                <button class="size-guide-link" id="size-guide-btn" aria-label="Open size guide comparison modal">Size Guide</button>
+              </div>
+              <div class="size-selector-row" id="size-selector-row" role="radiogroup" aria-label="Select a Size">
+                <!-- Rendered Dynamically -->
+              </div>
+            </div>
+
+            <!-- Quantity Picker & Purchase Button -->
+            <div class="purchase-actions-row">
+              <div class="quantity-picker" aria-label="Select quantity">
+                <button id="qty-decrement" class="qty-btn" aria-label="Decrease quantity" style="cursor: pointer;">-</button>
+                <input type="number" id="qty-input" class="qty-input" value="1" min="1" max="10" aria-label="Quantity value">
+                <button id="qty-increment" class="qty-btn" aria-label="Increase quantity" style="cursor: pointer;">+</button>
+              </div>
+
+              <button id="add-to-cart-btn" class="btn btn-primary" style="flex-grow: 1;">Add to Cart</button>
+            </div>
+
+            <!-- Detailed Specifications Accordion -->
+            <div class="pd-accordion-wrapper" id="info-accordion">
+              <!-- Item 1: Details & Fit -->
+              <div class="info-accordion-item">
+                <button class="accordion-header" aria-expanded="false" data-target="accordion-details">
+                  Details & Fit
+                  <svg style="width: 16px; height: 16px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </button>
+                <div class="accordion-content" id="accordion-details">
+                  <ul id="pd-details-list">
+                    <li>Material: 80% recycled wool, 20% nylon lining</li>
+                    <li>Features: Two front welt pockets, interior chest pocket, back vent</li>
+                    <li>Fit: Regular fit, designed for layered wear</li>
+                    <li>Care: Professional dry clean only</li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- Item 2: Shipping & Returns -->
+              <div class="info-accordion-item">
+                <button class="accordion-header" aria-expanded="false" data-target="accordion-shipping">
+                  Shipping & Returns
+                  <svg style="width: 16px; height: 16px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </button>
+                <div class="accordion-content" id="accordion-shipping">
+                  <p>Threads & Co. offers free standard carbon-neutral shipping on all global orders. Shipping times range between 3-7 business days depending on location.</p>
+                  <p style="margin-top: 10px;">We accept returns in original condition with tags intact within 30 days of shipment. Returns labels are pre-paid and fully carbon-offset.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==========================================================================
+       Footer Component
+       ========================================================================== -->
+  <footer id="main-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Footer Info -->
+        <div class="footer-widget" id="footer-about">
+          <h2 class="footer-widget-title">Threads & Co.</h2>
+          <p class="footer-about-text">Premium, responsibly sourced garments designed to endure. Elevating your everyday wardrobe with timeless essentials.</p>
+          <div class="footer-socials">
+            <a href="#" class="social-link" aria-label="Follow us on Instagram">IG</a>
+            <a href="#" class="social-link" aria-label="Follow us on Pinterest">PIN</a>
+            <a href="#" class="social-link" aria-label="Follow us on Facebook">FB</a>
+          </div>
+        </div>
+        
+        <!-- Footer Links 1 -->
+        <div class="footer-widget" id="footer-shop-links">
+          <h2 class="footer-widget-title">Shop</h2>
+          <ul class="footer-links-list">
+            <li><a href="mens.html">Men's Collection</a></li>
+            <li><a href="womens.html">Women's Collection</a></li>
+            <li><a href="#">New Arrivals</a></li>
+            <li><a href="#">Sustainability</a></li>
+          </ul>
+        </div>
+        
+        <!-- Footer Links 2 -->
+        <div class="footer-widget" id="footer-help-links">
+          <h2 class="footer-widget-title">Customer Care</h2>
+          <ul class="footer-links-list">
+            <li><a href="#">Shipping & Returns</a></li>
+            <li><a href="#">Size Guides</a></li>
+            <li><a href="#">Contact Us</a></li>
+            <li><a href="#">FAQ</a></li>
+          </ul>
+        </div>
+        
+        <!-- Footer Newsletter -->
+        <div class="footer-widget" id="footer-newsletter">
+          <h2 class="footer-widget-title">Newsletter</h2>
+          <p class="footer-about-text">Subscribe to receive early access to new collections and store updates.</p>
+          <form class="newsletter-form" id="newsletter-subscription-form">
+            <input type="email" class="newsletter-input" placeholder="Your email address" required aria-label="Email address for newsletter">
+            <button type="submit" class="newsletter-submit-btn" aria-label="Submit newsletter subscription">Join</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Threads & Co. All rights reserved. Designed for excellence.</p>
+        <div class="footer-payment-methods" aria-label="Supported payment methods">
+          <span>VISA</span>
+          <span>MC</span>
+          <span>AMEX</span>
+          <span>APAY</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+       Shopping Cart Side-Drawer
+       ========================================================================== -->
+  <div class="cart-drawer-overlay" id="cart-drawer-overlay" role="dialog" aria-modal="true" aria-label="Cart Sidebar">
+    <div class="cart-drawer">
+      <div class="drawer-header">
+        <h2 class="drawer-title">Shopping Cart</h2>
+        <button class="drawer-close-btn" id="close-drawer-btn" aria-label="Close Shopping Cart">&times;</button>
+      </div>
+      
+      <!-- Cart items container -->
+      <div class="drawer-items-wrapper">
+        <!-- Rendered by main.js -->
+      </div>
+      
+      <div class="drawer-footer">
+        <div class="drawer-subtotal">
+          <span>Subtotal</span>
+          <span class="drawer-subtotal-val">$0.00</span>
+        </div>
+        <div class="drawer-actions">
+          <a href="cart.html" class="btn btn-secondary" style="width: 100%; text-align: center;">View Bag</a>
+          <a href="cart.html?checkout=true" class="btn btn-primary" style="width: 100%; text-align: center;">Checkout</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       Size Guide Modal
+       ========================================================================== -->
+  <div class="modal-overlay" id="size-guide-modal" role="dialog" aria-modal="true" aria-label="Sizing Chart Modal">
+    <div class="modal-box">
+      <button class="modal-close-btn" id="close-modal-btn" aria-label="Close Modal">&times;</button>
+      <h2 class="modal-title">Sizing Guide</h2>
+      <p style="color: var(--text-muted); margin-bottom: 20px;">Use the table below to find your perfect fit. Our garments run true to size with a classic structured drape.</p>
+      
+      <table class="size-table">
+        <thead>
+          <tr>
+            <th>Size</th>
+            <th>Chest (in)</th>
+            <th>Waist (in)</th>
+            <th>Hips (in)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>S</strong></td>
+            <td>34 - 36</td>
+            <td>28 - 30</td>
+            <td>34 - 36</td>
+          </tr>
+          <tr>
+            <td><strong>M</strong></td>
+            <td>38 - 40</td>
+            <td>32 - 34</td>
+            <td>38 - 40</td>
+          </tr>
+          <tr>
+            <td><strong>L</strong></td>
+            <td>42 - 44</td>
+            <td>36 - 38</td>
+            <td>42 - 44</td>
+          </tr>
+          <tr>
+            <td><strong>XL</strong></td>
+            <td>46 - 48</td>
+            <td>40 - 42</td>
+            <td>46 - 48</td>
+          </tr>
+          <tr>
+            <td><strong>XXL</strong></td>
+            <td>50 - 52</td>
+            <td>44 - 46</td>
+            <td>50 - 52</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/products.js"></script>
+  <script src="js/main.js"></script>
+
+  <!-- Product details dynamic loading and accordion script -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // 1. Accordion Toggles
+      const accordionHeaders = document.querySelectorAll(".accordion-header");
+      accordionHeaders.forEach(header => {
+        header.addEventListener("click", () => {
+          const contentId = header.dataset.target;
+          const content = document.getElementById(contentId);
+          const isExpanded = header.getAttribute("aria-expanded") === "true";
+          
+          header.setAttribute("aria-expanded", !isExpanded);
+          if (content) {
+            content.classList.toggle("active");
+          }
+        });
+      });
+
+      // 2. Sizing Modal Open/Close
+      const modalBtn = document.getElementById("size-guide-btn");
+      const modalOverlay = document.getElementById("size-guide-modal");
+      const modalClose = document.getElementById("close-modal-btn");
+
+      if (modalBtn && modalOverlay) {
+        modalBtn.addEventListener("click", () => modalOverlay.classList.add("active"));
+      }
+
+      if (modalOverlay) {
+        modalOverlay.addEventListener("click", (e) => {
+          if (e.target === modalOverlay) modalOverlay.classList.remove("active");
+        });
+      }
+
+      if (modalClose) {
+        modalClose.addEventListener("click", () => modalOverlay.classList.remove("active"));
+      }
+
+      // 3. Dynamic Product Mapping from URL query
+      const urlParams = new URLSearchParams(window.location.search);
+      const productId = Number(urlParams.get("id")) || 1; // Default to 1 (wool overcoat) for bots / clean fallback
+
+      const product = window.products.find(p => p.id === productId);
+
+      if (product) {
+        // Map DOM elements
+        document.getElementById("seo-title").textContent = `${product.name} | Threads & Co.`;
+        document.getElementById("seo-description").setAttribute("content", `${product.description} Available in sizes S to XXL, price: ₹${product.price.toFixed(2)}. Free shipping and carbon-neutral returns.`);
+        
+        document.getElementById("pd-title").textContent = product.name;
+        document.getElementById("pd-price").textContent = `₹${product.price.toFixed(2)}`;
+        document.getElementById("pd-desc").textContent = product.description;
+        
+        // Rating stars
+        const fullStars = Math.floor(product.rating);
+        let ratingHtml = "";
+        for (let i = 0; i < fullStars; i++) ratingHtml += "★";
+        for (let i = 0; i < 5 - fullStars; i++) ratingHtml += "☆";
+        document.getElementById("pd-stars").textContent = ratingHtml;
+        document.getElementById("pd-reviews-count").textContent = `(${product.reviewsCount} Customer Reviews)`;
+
+        // Breadcrumbs mapping
+        const catLink = document.getElementById("pd-category-link");
+        catLink.href = `${product.category}.html`;
+        catLink.textContent = product.category === "mens" ? "Men's Wear" : "Women's Wear";
+        document.getElementById("pd-breadcrumb-active").textContent = product.name;
+
+        // Details list mapping
+        const detailsList = document.getElementById("pd-details-list");
+        detailsList.innerHTML = product.details.map(detail => `<li>${detail}</li>`).join("");
+
+        // Image Gallery Rendering
+        const mainImage = document.getElementById("main-gallery-image");
+        mainImage.src = product.image;
+        mainImage.alt = product.name;
+
+        const thumbnailsWrapper = document.getElementById("gallery-thumbnails");
+        // We will make 3 slides for a nice gallery: 1) product main image, 2) hero background image, 3) category banner image.
+        // This simulates a full editorial photoshoot!
+        const alternateImages = [
+          product.image,
+          product.category === "mens" ? "images/mens_banner.png" : "images/womens_banner.png",
+          "images/hero_home.png"
+        ];
+        
+        thumbnailsWrapper.innerHTML = alternateImages.map((imgSrc, index) => {
+          return `
+            <div class="thumbnail-card ${index === 0 ? 'active' : ''}" onclick="changeMainImage('${imgSrc}', this)">
+              <img src="${imgSrc}" alt="${product.name} alternate view ${index + 1}">
+            </div>
+          `;
+        }).join("");
+
+        // Size Selector Rendering
+        const sizeRow = document.getElementById("size-selector-row");
+        const availableSizes = ["S", "M", "L", "XL", "XXL"];
+        
+        sizeRow.innerHTML = availableSizes.map(size => {
+          const isAvailable = product.sizes.includes(size);
+          return `
+            <button 
+              type="button"
+              class="size-option-btn" 
+              data-size="${size}" 
+              ${isAvailable ? '' : 'disabled'}
+              aria-label="Size ${size} ${isAvailable ? 'available' : 'unavailable'}"
+              role="radio"
+              aria-checked="false"
+            >${size}</button>
+          `;
+        }).join("");
+
+        // Size selection event listeners
+        let selectedSize = product.sizes[0]; // Pre-select first available size
+        const sizeOptionBtns = document.querySelectorAll(".size-option-btn");
+        
+        // Find first enabled button and add active class
+        const firstAvailableBtn = Array.from(sizeOptionBtns).find(btn => !btn.disabled);
+        if (firstAvailableBtn) {
+          firstAvailableBtn.classList.add("active");
+          firstAvailableBtn.setAttribute("aria-checked", "true");
+          selectedSize = firstAvailableBtn.dataset.size;
+        }
+
+        sizeOptionBtns.forEach(btn => {
+          if (!btn.disabled) {
+            btn.addEventListener("click", () => {
+              sizeOptionBtns.forEach(b => {
+                b.classList.remove("active");
+                b.setAttribute("aria-checked", "false");
+              });
+              btn.classList.add("active");
+              btn.setAttribute("aria-checked", "true");
+              selectedSize = btn.dataset.size;
+            });
+          }
+        });
+
+        // Quantity picker logic
+        const qtyInput = document.getElementById("qty-input");
+        const decBtn = document.getElementById("qty-decrement");
+        const incBtn = document.getElementById("qty-increment");
+
+        decBtn.addEventListener("click", () => {
+          let val = Number(qtyInput.value);
+          if (val > 1) qtyInput.value = val - 1;
+        });
+
+        incBtn.addEventListener("click", () => {
+          let val = Number(qtyInput.value);
+          if (val < 10) qtyInput.value = val + 1;
+        });
+
+        // Add to Cart Button Logic
+        const addToCartBtn = document.getElementById("add-to-cart-btn");
+        addToCartBtn.addEventListener("click", () => {
+          window.addToCart(product.id, selectedSize, qtyInput.value);
+        });
+
+        // JSON-LD Dynamic Output Update
+        const jsonLdBlock = document.getElementById("product-json-ld");
+        const schema = {
+          "@context": "https://schema.org",
+          "@type": "Product",
+          "name": product.name,
+          "image": `https://threads-co.example.com/${product.image}`,
+          "description": product.description,
+          "offers": {
+            "@type": "Offer",
+            "price": product.price.toFixed(2),
+            "priceCurrency": "INR",
+            "availability": "https://schema.org/InStock",
+            "url": window.location.href
+          },
+          "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": product.rating.toString(),
+            "reviewCount": product.reviewsCount.toString()
+          }
+        };
+        jsonLdBlock.textContent = JSON.stringify(schema);
+      }
+    });
+
+    // Handle thumbnail clicks
+    window.changeMainImage = function(src, thumbnailEl) {
+      document.getElementById("main-gallery-image").src = src;
+      const thumbnails = document.querySelectorAll(".thumbnail-card");
+      thumbnails.forEach(t => t.classList.remove("active"));
+      thumbnailEl.classList.add("active");
+    };
+  </script>
+</body>
+</html>

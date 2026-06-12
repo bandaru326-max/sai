@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- SEO Meta Tags -->
+  <title>Your Shopping Bag | Threads & Co.</title>
+  <meta name="description" content="Review your clothing selections, adjust quantities, apply promotional discounts, and complete your order securely at Threads & Co. Free global shipping on all products.">
+  <meta name="robots" content="noindex, follow"> <!-- Standard e-commerce SEO practice for checkout/cart pages -->
+  <link rel="canonical" href="https://threads-co.example.com/cart.html">
+  
+  <!-- Style Sheets -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="cart">
+
+  <!-- ==========================================================================
+       Header & Navigation
+       ========================================================================== -->
+  <header id="main-header">
+    <div class="container">
+      <a href="index.html" class="logo" id="logo-link">THREADS<span>&CO</span></a>
+      
+      <nav id="navbar" aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a href="index.html" id="nav-home">Home</a></li>
+          <li><a href="mens.html" id="nav-mens">Men</a></li>
+          <li><a href="womens.html" id="nav-womens">Women</a></li>
+        </ul>
+      </nav>
+      
+      <div class="nav-actions">
+        <!-- Theme Toggle Button -->
+        <button class="nav-action-btn theme-toggle" id="theme-switcher-btn" aria-label="Toggle Dark/Light Mode">
+          <svg class="moon-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+          <svg class="sun-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m2.828 0l.707-.707m2.828-10.607l.707-.707M12 7a5 5 0 100 10 5 5 0 000-10z"></path></svg>
+        </button>
+        
+        <!-- Cart Action Button -->
+        <a href="cart.html" class="nav-action-btn cart-toggle-btn" id="cart-drawer-toggle" aria-label="View Shopping Cart">
+          <svg style="width: 22px; height: 22px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+          <span class="cart-badge" style="display: none;">0</span>
+        </a>
+        
+        <!-- Mobile Menu Toggle -->
+        <button class="nav-action-btn menu-toggle" id="mobile-menu-btn" aria-label="Open Mobile Menu" onclick="showToast('Menu expands on click!')">
+          <svg style="width: 24px; height: 24px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="cart-section">
+      <div class="container">
+        <h1 style="font-size: 2.8rem; font-weight: 400; margin-bottom: 40px; text-transform: uppercase; letter-spacing: 0.05em;" id="cart-page-title">Shopping Bag</h1>
+        
+        <!-- Empty Cart Display (Toggled via JS) -->
+        <div class="empty-cart-view" id="empty-cart-view" style="display: none;">
+          <div class="empty-cart-icon">👜</div>
+          <p class="empty-cart-text">Your shopping bag is currently empty.</p>
+          <a href="mens.html" class="btn btn-primary" style="margin-right: 15px;">Shop Men's</a>
+          <a href="womens.html" class="btn btn-secondary">Shop Women's</a>
+        </div>
+
+        <!-- Cart Layout with Items & Summary -->
+        <div class="cart-layout" id="cart-layout">
+          <!-- Left: Items Grid -->
+          <div class="cart-items-panel">
+            <div class="cart-header-row">
+              <span>Product Details</span>
+              <span style="text-align: center;">Price</span>
+              <span style="text-align: center;">Quantity</span>
+              <span style="text-align: right;">Total</span>
+            </div>
+            
+            <!-- Dynamic Cart Items Container -->
+            <div id="cart-items-list">
+              <!-- JS Injected items -->
+            </div>
+          </div>
+
+          <!-- Right: Summary Panel -->
+          <div class="cart-summary-panel">
+            <div class="summary-box">
+              <h2 class="summary-title">Order Summary</h2>
+              
+              <div class="summary-row">
+                <span>Subtotal</span>
+                <span id="summary-subtotal">₹0.00</span>
+              </div>
+              
+              <div class="summary-row" id="coupon-row" style="display: none; color: var(--accent-color);">
+                <span>Promo Discount (10%)</span>
+                <span id="summary-discount">-₹0.00</span>
+              </div>
+
+              <div class="summary-row">
+                <span>Estimated Tax (8%)</span>
+                <span id="summary-tax">₹0.00</span>
+              </div>
+
+              <div class="summary-row">
+                <span>Shipping</span>
+                <span style="color: var(--accent-color); font-weight: 500;">FREE</span>
+              </div>
+
+              <div class="summary-row total">
+                <span>Order Total</span>
+                <span id="summary-total">₹0.00</span>
+              </div>
+
+              <!-- Promo Code Widget -->
+              <div class="promo-code-widget">
+                <label for="promo-input" style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; margin-bottom: 10px; display: block;">Have a Promo Code?</label>
+                <div class="promo-input-group">
+                  <input type="text" id="promo-input" class="promo-input" placeholder="e.g. WELCOME10" aria-label="Enter promotional coupon code">
+                  <button type="button" id="apply-promo-btn" class="promo-btn">Apply</button>
+                </div>
+                <small id="promo-status" style="display: block; margin-top: 8px; font-size: 0.8rem; font-weight: 500;"></small>
+              </div>
+
+              <!-- Checkout CTA -->
+              <button id="checkout-action-btn" class="btn btn-primary checkout-btn">Proceed to Checkout</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==========================================================================
+       Footer Component
+       ========================================================================== -->
+  <footer id="main-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Footer Info -->
+        <div class="footer-widget" id="footer-about">
+          <h2 class="footer-widget-title">Threads & Co.</h2>
+          <p class="footer-about-text">Premium, responsibly sourced garments designed to endure. Elevating your everyday wardrobe with timeless essentials.</p>
+          <div class="footer-socials">
+            <a href="#" class="social-link" aria-label="Follow us on Instagram">IG</a>
+            <a href="#" class="social-link" aria-label="Follow us on Pinterest">PIN</a>
+            <a href="#" class="social-link" aria-label="Follow us on Facebook">FB</a>
+          </div>
+        </div>
+        
+        <!-- Footer Links 1 -->
+        <div class="footer-widget" id="footer-shop-links">
+          <h2 class="footer-widget-title">Shop</h2>
+          <ul class="footer-links-list">
+            <li><a href="mens.html">Men's Collection</a></li>
+            <li><a href="womens.html">Women's Collection</a></li>
+            <li><a href="#">New Arrivals</a></li>
+            <li><a href="#">Sustainability</a></li>
+          </ul>
+        </div>
+        
+        <!-- Footer Links 2 -->
+        <div class="footer-widget" id="footer-help-links">
+          <h2 class="footer-widget-title">Customer Care</h2>
+          <ul class="footer-links-list">
+            <li><a href="#">Shipping & Returns</a></li>
+            <li><a href="#">Size Guides</a></li>
+            <li><a href="#">Contact Us</a></li>
+            <li><a href="#">FAQ</a></li>
+          </ul>
+        </div>
+        
+        <!-- Footer Newsletter -->
+        <div class="footer-widget" id="footer-newsletter">
+          <h2 class="footer-widget-title">Newsletter</h2>
+          <p class="footer-about-text">Subscribe to receive early access to new collections and store updates.</p>
+          <form class="newsletter-form" id="newsletter-subscription-form">
+            <input type="email" class="newsletter-input" placeholder="Your email address" required aria-label="Email address for newsletter">
+            <button type="submit" class="newsletter-submit-btn" aria-label="Submit newsletter subscription">Join</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Threads & Co. All rights reserved. Designed for excellence.</p>
+        <div class="footer-payment-methods" aria-label="Supported payment methods">
+          <span>VISA</span>
+          <span>MC</span>
+          <span>AMEX</span>
+          <span>APAY</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+       Shopping Cart Side-Drawer (Disabled on Cart page but structure kept for scripts)
+       ========================================================================== -->
+  <div class="cart-drawer-overlay" id="cart-drawer-overlay" style="display: none;"></div>
+
+  <!-- ==========================================================================
+       Checkout Success Confirmation Modal
+       ========================================================================== -->
+  <div class="modal-overlay" id="checkout-success-modal" role="dialog" aria-modal="true" aria-label="Checkout Success Dialog">
+    <div class="modal-box" style="text-align: center; max-width: 500px;">
+      <div style="font-size: 4rem; margin-bottom: 20px;">🎉</div>
+      <h2 class="modal-title" style="margin-bottom: 15px;">Order Placed Successfully!</h2>
+      <p style="color: var(--text-muted); margin-bottom: 8px;">Thank you for shopping with Threads & Co.</p>
+      <p style="font-size: 1rem; font-weight: 600; margin-bottom: 30px;">Your Order ID is <span id="order-id-label" style="color: var(--accent-color);">#TR-0000</span></p>
+      
+      <button id="success-done-btn" class="btn btn-primary" style="width: 100%;">Continue Shopping</button>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/products.js"></script>
+  <script src="js/main.js"></script>
+
+  <!-- Cart Page Engine -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // Elements
+      const cartLayout = document.getElementById("cart-layout");
+      const emptyCartView = document.getElementById("empty-cart-view");
+      const cartItemsList = document.getElementById("cart-items-list");
+      const subtotalLabel = document.getElementById("summary-subtotal");
+      const taxLabel = document.getElementById("summary-tax");
+      const totalLabel = document.getElementById("summary-total");
+      
+      const promoInput = document.getElementById("promo-input");
+      const promoBtn = document.getElementById("apply-promo-btn");
+      const promoStatus = document.getElementById("promo-status");
+      const couponRow = document.getElementById("coupon-row");
+      const discountLabel = document.getElementById("summary-discount");
+      
+      const checkoutBtn = document.getElementById("checkout-action-btn");
+      const successModal = document.getElementById("checkout-success-modal");
+      const successDoneBtn = document.getElementById("success-done-btn");
+      const orderIdLabel = document.getElementById("order-id-label");
+
+      // Promo State
+      let activeDiscountPercent = 0;
+
+      // Render Page Contents
+      window.renderCartPage = function() {
+        const cartItems = JSON.parse(localStorage.getItem("threads_cart")) || [];
+        
+        if (cartItems.length === 0) {
+          cartLayout.style.display = "none";
+          emptyCartView.style.display = "block";
+          return;
+        }
+
+        cartLayout.style.display = "grid";
+        emptyCartView.style.display = "none";
+
+        let subtotal = 0;
+        cartItemsList.innerHTML = cartItems.map(item => {
+          const itemSubtotal = item.price * item.quantity;
+          subtotal += itemSubtotal;
+          
+          return `
+            <div class="cart-item">
+              <div class="cart-item-product">
+                <img class="cart-item-img" src="${item.image}" alt="${item.name}">
+                <div class="cart-item-info">
+                  <h3 class="cart-item-name"><a href="product-details.html?id=${item.id}">${item.name}</a></h3>
+                  <span class="cart-item-meta">Size: ${item.size}</span>
+                </div>
+              </div>
+              <div style="text-align: center;" class="cart-item-price">₹${item.price.toFixed(2)}</div>
+              <div style="text-align: center; display: flex; justify-content: center;">
+                <div class="quantity-picker" style="height: 38px;">
+                  <button onclick="window.updateCartQty(${item.id}, '${item.size}', -1)" class="qty-btn" aria-label="Decrease quantity">-</button>
+                  <span style="width: 40px; text-align: center; font-weight: 600; line-height: 38px;">${item.quantity}</span>
+                  <button onclick="window.updateCartQty(${item.id}, '${item.size}', 1)" class="qty-btn" aria-label="Increase quantity">+</button>
+                </div>
+              </div>
+              <div class="cart-item-subtotal">
+                <span>₹${itemSubtotal.toFixed(2)}</span>
+                <button onclick="window.removeFromCart(${item.id}, '${item.size}')" class="cart-item-remove-btn" aria-label="Remove item">
+                  <svg style="width: 18px; height: 18px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                </button>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        // Calculate Totals
+        const discountAmount = subtotal * activeDiscountPercent;
+        const subtotalAfterDiscount = subtotal - discountAmount;
+        const taxAmount = subtotalAfterDiscount * 0.08;
+        const finalTotal = subtotalAfterDiscount + taxAmount;
+
+        // Apply to labels
+        subtotalLabel.textContent = `₹${subtotal.toFixed(2)}`;
+        taxLabel.textContent = `₹${taxAmount.toFixed(2)}`;
+        totalLabel.textContent = `₹${finalTotal.toFixed(2)}`;
+
+        if (activeDiscountPercent > 0) {
+          couponRow.style.display = "flex";
+          discountLabel.textContent = `-₹${discountAmount.toFixed(2)}`;
+        } else {
+          couponRow.style.display = "none";
+        }
+      };
+
+      // Apply Promo Code
+      if (promoBtn) {
+        promoBtn.addEventListener("click", () => {
+          const code = promoInput.value.trim().toUpperCase();
+          if (code === "WELCOME10") {
+            activeDiscountPercent = 0.10;
+            promoStatus.style.color = "var(--accent-color)";
+            promoStatus.textContent = "Coupon 'WELCOME10' (10% Off) applied successfully!";
+            window.showToast("Coupon applied! 10% discount deducted.");
+            window.renderCartPage();
+          } else if (code === "") {
+            promoStatus.style.color = "red";
+            promoStatus.textContent = "Please enter a coupon code.";
+          } else {
+            promoStatus.style.color = "red";
+            promoStatus.textContent = "Invalid coupon code.";
+            window.showToast("Invalid coupon code", "error");
+          }
+        });
+      }
+
+      // Checkout Success Simulation
+      if (checkoutBtn) {
+        checkoutBtn.addEventListener("click", () => {
+          const orderId = "TR-" + Math.floor(100000 + Math.random() * 900000);
+          orderIdLabel.textContent = `#${orderId}`;
+          successModal.classList.add("active");
+          
+          // Clear cart
+          localStorage.removeItem("threads_cart");
+          window.cart = [];
+          window.updateCartBadge();
+        });
+      }
+
+      if (successDoneBtn) {
+        successDoneBtn.addEventListener("click", () => {
+          successModal.classList.remove("active");
+          window.location.href = "index.html";
+        });
+      }
+
+      // Initialize render
+      window.renderCartPage();
+    });
+  </script>
+</body>
+</html>
